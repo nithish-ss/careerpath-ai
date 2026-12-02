@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Access Denied | CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="auth-wrap pad-x">
+  <div class="card auth-card" style="text-align:center">
+    <div style="font-size:3rem">&#128274;</div>
+    <h2>Access Denied</h2>
+    <p class="sub">You do not have permission to view this page. It is available to authorised staff only.</p>
+    <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

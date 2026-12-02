@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}My Profile | CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="form-card">
+    <div class="card">
+      <div class="profile-head">
+        {% include 'students/_avatar.html' with size_class='avatar-lg' %}
+        <div>
+          <h2>{{ profile.full_name }}</h2>
+          <p style="color:var(--muted)">@{{ user.username }} &middot; Aspiring {{ profile.career_goal }}</p>
+          <a href="{% url 'profile_image' %}" class="btn btn-outline btn-sm" style="margin-top:8px">Change profile image</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail"><div class="k">Email</div><div class="v">{{ profile.email|default:"&mdash;" }}</div></div>
+        <div class="detail"><div class="k">Phone</div><div class="v">{{ profile.phone|default:"&mdash;" }}</div></div>
+        <div class="detail"><div class="k">College</div><div class="v">{{ profile.college }}</div></div>
+        <div class="detail"><div class="k">Department</div><div class="v">{{ profile.department }}</div></div>
+        <div class="detail"><div class="k">Year of Study</div><div class="v">{{ profile.get_year_of_study_display }}</div></div>
+        <div class="detail"><div class="k">CGPA</div><div class="v">{{ profile.cgpa }}</div></div>
+        <div class="detail full">
+          <div class="k">Skills</div>
+          <div class="tags">{% for s in profile.skill_list %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+        </div>
+        <div class="detail full">
+          <div class="k">Interests</div>
+          <div class="tags">{% for s in profile.interest_list %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+        </div>
+        <div class="detail full">
+          <div class="k">Projects</div>
+          <div class="v" style="font-weight:400;white-space:pre-line">{{ profile.projects|default:"No projects added yet." }}</div>
+        </div>
+        <div class="detail"><div class="k">Created</div><div class="v">{{ profile.created_at|date:"d M Y" }}</div></div>
+        <div class="detail"><div class="k">Last Updated</div><div class="v">{{ profile.updated_at|date:"d M Y, H:i" }}</div></div>
+      </div>
+
+      <div class="actions">
+        <a href="{% url 'profile_update' %}" class="btn btn-primary">Update Profile</a>
+        <a href="{% url 'profile_delete' %}" class="btn btn-outline" style="color:var(--danger);border-color:var(--danger)">Delete Profile</a>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

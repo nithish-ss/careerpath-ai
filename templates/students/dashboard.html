@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="page-head dash-head">
+    {% if profile %}<a href="{% url 'profile_image' %}" class="avatar-link" title="Change profile image">{% include 'students/_avatar.html' with size_class='avatar-lg' %}</a>{% endif %}
+    <div>
+      <h1>Hello, {{ profile.full_name|default:user.username }} &#128075;</h1>
+      <p>Welcome to your CareerPath AI dashboard.{% if profile %} <a href="{% url 'profile_image' %}">Change photo</a>{% endif %}</p>
+    </div>
+  </div>
+
+  {% if profile %}
+    <div class="stats">
+      <div class="card stat"><div class="label">CGPA</div><div class="value">{{ profile.cgpa }}</div></div>
+      <div class="card stat"><div class="label">Year of Study</div><div class="value" style="font-size:1.3rem">{{ profile.get_year_of_study_display }}</div></div>
+      <div class="card stat"><div class="label">Career Goal</div><div class="value" style="font-size:1.3rem">{{ profile.career_goal }}</div></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">Your Skills</h3>
+      <div class="tags">
+        {% for skill in profile.skill_list %}<span class="tag">{{ skill }}</span>{% endfor %}
+      </div>
+      <div class="actions">
+        <a href="{% url 'profile_detail' %}" class="btn btn-primary btn-sm">View Full Profile</a>
+        <a href="{% url 'profile_update' %}" class="btn btn-outline btn-sm">Update Profile</a>
+      </div>
+    </div>
+  {% else %}
+    <div class="card empty">
+      <div class="big">&#128203;</div>
+      <h3>You haven't created your profile yet</h3>
+      <p style="color:var(--muted);margin:8px 0 20px">Add your academic and career details to get started.</p>
+      <a href="{% url 'profile_create' %}" class="btn btn-primary">Create Profile</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

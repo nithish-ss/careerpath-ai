@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Student Records | CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="container page pad-x">
+  <div class="page-head">
+    <h1>Student Records</h1>
+    <p>Staff view &mdash; read only. Add, edit or delete records in
+      <a href="{% url 'admin:students_studentprofile_changelist' %}">Django Admin</a>.</p>
+  </div>
+
+  {% if page_adjusted %}
+    <div class="alert alert-info" style="margin-bottom:16px">
+      <span>Page &ldquo;{{ requested_page }}&rdquo; does not exist, so page {{ page_obj.number }} is shown instead.</span>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    {% if total %}
+      <div class="list-meta">
+        <span>Showing {{ page_obj.start_index }}&ndash;{{ page_obj.end_index }} of {{ total }} student record{{ total|pluralize }}</span>
+        <strong>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</strong>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>#</th><th>Student</th><th>College</th><th>Year</th><th>CGPA</th><th>Career Goal</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for p in page_obj %}
+            <tr>
+              <td>{{ page_obj.start_index|add:forloop.counter0 }}</td>
+              <td>
+                <div class="cell-user">
+                  {% include 'students/_avatar.html' with profile=p size_class='avatar-sm' %}
+                  <div>{{ p.full_name }}<div class="help" style="font-weight:400">@{{ p.user.username }}</div></div>
+                </div>
+              </td>
+              <td>{{ p.college }}</td>
+              <td>{{ p.get_year_of_study_display }}</td>
+              <td>{{ p.cgpa }}</td>
+              <td><span class="tag">{{ p.career_goal }}</span></td>
+              <td><a href="{% url 'admin:students_studentprofile_change' p.pk %}" class="btn btn-outline btn-sm">Manage</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="pagination" aria-label="Student records pages">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" rel="prev">&laquo; Previous</a>
+        {% else %}
+          <span class="page-item disabled">&laquo; Previous</span>
+        {% endif %}
+
+        {% for n in page_range %}
+          {% if n == ellipsis %}
+            <span class="page-item dots">&hellip;</span>
+          {% elif n == page_obj.number %}
+            <span class="page-item current" aria-current="page">{{ n }}</span>
+          {% else %}
+            <a href="?page={{ n }}">{{ n }}</a>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" rel="next">Next &raquo;</a>
+        {% else %}
+          <span class="page-item disabled">Next &raquo;</span>
+        {% endif %}
+      </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty">
+        <div class="big">&#128203;</div>
+        <h3>No student records yet</h3>
+        <p style="color:var(--muted)">Records will appear here once students create their profiles.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

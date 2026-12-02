@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Profile Image | CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="auth-wrap pad-x">
+  <div class="card auth-card" style="max-width:520px">
+    <h2>Profile Image</h2>
+    <p class="sub">Upload a photo for your CareerPath AI profile</p>
+
+    <div class="image-current">
+      {% include 'students/_avatar.html' with size_class='avatar-xl' %}
+      <p class="help" style="text-align:center;margin-top:8px">
+        {% if profile.profile_image %}Your current image{% else %}No image uploaded yet &mdash; showing the default{% endif %}
+      </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="imageForm" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_profile_image">Choose a new image</label>
+        {{ form.profile_image }}
+        <p class="help">Allowed: JPG, JPEG, PNG &middot; Maximum size: 2 MB.</p>
+        <p class="errorlist" id="imageClientError" role="alert"></p>
+        {{ form.profile_image.errors }}
+      </div>
+      <img id="imagePreview" class="image-preview" alt="Preview of the selected image" hidden>
+      {{ form.non_field_errors }}
+      <button type="submit" class="btn btn-primary btn-block">Upload Image</button>
+    </form>
+
+    {% if profile.profile_image %}
+    <form method="post" id="removeImageForm" style="margin-top:12px">
+      {% csrf_token %}
+      <button type="submit" name="remove" value="1" class="btn btn-outline btn-block" style="color:var(--danger);border-color:var(--danger)">Remove Image</button>
+    </form>
+    {% endif %}
+
+    <p class="auth-foot"><a href="{% url 'profile_detail' %}">&larr; Back to my profile</a></p>
+  </div>
+</div>
+{% endblock %}

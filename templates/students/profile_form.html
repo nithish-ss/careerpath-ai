@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="container page">
+  <div class="form-card">
+    <div class="page-head">
+      <h1>{{ title }}</h1>
+      <p>Fields marked with * are required.</p>
+    </div>
+    <div class="card">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-grid">
+          {% for field in form %}
+            <div class="form-group {% if field.name == 'skills' or field.name == 'interests' or field.name == 'projects' %}full{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+              {{ field }}
+              {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+              {{ field.errors }}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">{{ button }}</button>
+          <a href="{% url 'dashboard' %}" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

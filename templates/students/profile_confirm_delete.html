@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Delete Profile | CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <h2>Delete Profile?</h2>
+    <p class="sub">This will permanently remove the profile for <strong>{{ profile.full_name }}</strong>. Your login account will remain.</p>
+    <form method="post" id="deleteForm">
+      {% csrf_token %}
+      <div class="actions" style="justify-content:center;margin-top:0">
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'profile_detail' %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
