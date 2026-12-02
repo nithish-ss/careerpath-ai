@@ -155,3 +155,10 @@ careerpath_ai/
 - Media files are served by Django only in development. With `DEBUG = False` use your web server for
   `/media/` (and consider access-controlled downloads if images must be private).
 - The compatibility percentages on the homepage are sample display values, not real predictions.
+
+## Development Update
+
+- Added profile image upload and validation.
+- Added student records pagination.
+- Improved student profile management.
+- Added Git feature branch workflow.
